@@ -1,0 +1,30 @@
+test_actual_obuchenie_is_explicit_damped_gn (test_phc_audit.PHCAuditTests.test_actual_obuchenie_is_explicit_damped_gn) ... ok
+test_augmented_interpolant_is_bc_gauge_invariant (test_phc_audit.PHCAuditTests.test_augmented_interpolant_is_bc_gauge_invariant) ... ok
+test_constant_kernel_is_rejected (test_phc_audit.PHCAuditTests.test_constant_kernel_is_rejected) ... ok
+test_fast_two_mode_matches_dense (test_phc_audit.PHCAuditTests.test_fast_two_mode_matches_dense) ... ok
+test_finite_kernel_diagonal_is_c (test_phc_audit.PHCAuditTests.test_finite_kernel_diagonal_is_c) ... ok
+test_first_batch_updates_only_zero_output_package (test_phc_audit.PHCAuditTests.test_first_batch_updates_only_zero_output_package) ... ok
+test_input_derivative_matches_away_but_not_inside_clamp (test_phc_audit.PHCAuditTests.test_input_derivative_matches_away_but_not_inside_clamp) ... ok
+test_legacy_identity_is_not_global_identity (test_phc_audit.PHCAuditTests.test_legacy_identity_is_not_global_identity) ... ok
+test_published_preparation_buffer_downcasts (test_phc_audit.PHCAuditTests.test_published_preparation_buffer_downcasts) ... ok
+test_sign_abs_is_exact_dual_gn_change_of_basis (test_phc_audit.PHCAuditTests.test_sign_abs_is_exact_dual_gn_change_of_basis) ... ok
+test_signed_permutation_but_not_full_rotation_equivariance (test_phc_audit.PHCAuditTests.test_signed_permutation_but_not_full_rotation_equivariance) ... ok
+test_structured_inverse_matches_dense_small (test_phc_audit.PHCAuditTests.test_structured_inverse_matches_dense_small) ... ok
+test_tps_scale_covariance_only_after_quotient_projection (test_phc_audit.PHCAuditTests.test_tps_scale_covariance_only_after_quotient_projection) ... ok
+test_true_omega_matches_finite_difference (test_phc_audit.PHCAuditTests.test_true_omega_matches_finite_difference) ... ok
+test_upstream_commit (test_phc_audit.PHCAuditTests.test_upstream_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.915s
+
+OK
+Каскадная система аппроксиматоров
+Количество входов:  2
+Количество выходов:  1
+Слоёв:  2
+Количество настраиваемых параметров:  15
+Каскадная система аппроксиматоров
+Количество входов:  3
+Количество выходов:  1
+Слоёв:  3
+Количество настраиваемых параметров:  49

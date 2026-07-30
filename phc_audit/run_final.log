@@ -1,0 +1,94 @@
+================================================================================================
+PHC executable audit — final
+================================================================================================
+{
+  "timestamp_utc": "2026-07-30T11:40:01Z",
+  "python": "3.13.14",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.41",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.3.5",
+  "upstream_repo": "/home/user/phc/repo",
+  "upstream_commit": "36946cc01496e8ae5264bec20dc90d3f123b0842",
+  "collective_py": "/home/user/phc/repo/collective.py",
+  "default_dtype": "torch.float64"
+}
+
+[D1] Legacy identity, selected rows
+    n     r      direction      branch      median         max
+    5   0.5           axis       dense  3.4911e-02  3.4911e-02
+    5   0.5       diagonal       dense  2.1519e-02  2.1519e-02
+    5   0.5         sphere       dense  2.4612e-02  3.4761e-02
+    5   1.0           axis       dense  9.5869e-11  9.5869e-11
+    5   1.0       diagonal       dense  3.1497e-02  3.1497e-02
+    5   1.0         sphere       dense  2.6478e-02  3.1242e-02
+    5   2.0           axis       dense  1.2603e-01  1.2603e-01
+    5   2.0       diagonal       dense  1.3942e-01  1.3942e-01
+    5   2.0         sphere       dense  1.3640e-01  1.3926e-01
+   30   0.5           axis       dense  3.4911e-02  3.4911e-02
+   30   0.5       diagonal       dense  1.9356e-02  1.9356e-02
+   30   0.5         sphere       dense  2.0133e-02  2.1349e-02
+   30   1.0           axis       dense  9.5796e-11  9.5796e-11
+   30   1.0       diagonal       dense  3.4972e-02  3.4972e-02
+   30   1.0         sphere       dense  3.3760e-02  3.4432e-02
+   30   2.0           axis       dense  1.2603e-01  1.2603e-01
+   30   2.0       diagonal       dense  1.4158e-01  1.4158e-01
+   30   2.0         sphere       dense  1.4081e-01  1.4124e-01
+  200   0.5           axis  structured  3.4911e-02  3.4911e-02
+  200   0.5       diagonal  structured  1.9003e-02  1.9003e-02
+  200   0.5         sphere  structured  1.9122e-02  1.9212e-02
+  200   1.0           axis  structured  9.5852e-11  9.5852e-11
+  200   1.0       diagonal  structured  3.5527e-02  3.5527e-02
+  200   1.0         sphere  structured  3.5341e-02  3.5403e-02
+  200   2.0           axis  structured  1.2603e-01  1.2603e-01
+  200   2.0       diagonal  structured  1.4194e-01  1.4194e-01
+  200   2.0         sphere  structured  1.4182e-01  1.4186e-01
+
+[D2] Structured finite solver parity
+    n    fp64 coef     fp64 res   fp32 S-vs-ref   fp32 D-vs-ref    fp32 S res
+  125    1.124e-13    1.234e-12       6.247e-08       2.624e-04     1.180e-03
+  200    1.568e-13    1.561e-12       6.213e-08       2.678e-04     8.058e-04
+  400    9.242e-14    4.078e-12       6.086e-08       4.426e-04     2.639e-03
+  784    6.474e-14    5.085e-12       6.066e-08       1.078e-03     1.745e-03
+
+[D3] Genuine tangent contributions for fixed-linear-readout stack
+finite-difference W check: {'n': 2, 'q': 2, 'batch': 4, 'parameters': 20, 'finite_difference_step': 1e-06, 'W_relative_error': 1.7957705547541933e-08, 'W_max_abs_error': 3.280884297574005e-08}
+   n    q   min al.  mean al.     eps qO    gam/q    a*/qa1  filter err
+   3    3    0.9799    0.9899  1.375e-01    1.096     0.794   1.394e-01
+   3    5    0.9423    0.9815  2.044e-01    1.117     0.736   1.471e-01
+   3   10    0.8505    0.9640  2.884e-01    1.086     0.794   1.786e-01
+   3   20    0.7153    0.9390  3.751e-01    0.959     0.962   2.293e-01
+  10    3    0.9912    0.9949  9.503e-02    1.059     1.080   1.000e-01
+  10    5    0.9770    0.9903  1.061e-01    1.023     0.926   1.512e-01
+  10   10    0.8878    0.9657  2.314e-01    0.904     0.858   1.790e-01
+  10   20    0.8923    0.9686  3.527e-01    0.825     0.891   1.929e-01
+  30    3    0.8593    0.9188  4.065e-01    1.234     1.039   5.303e-02
+  30    5    0.8627    0.9520  4.464e-01    1.266     1.039   6.129e-02
+  30   10    0.7959    0.9398  3.101e-01    1.149     1.039   6.267e-02
+  30   20    0.7475    0.9382  1.723e-01    1.041     1.039   5.902e-02
+
+[D4] O(n*p) two-mode solver versus dense saddle
+                      kernel    n       lam_c       lam_r       nodes     offnode
+                    r2_log_r    5   1.386e+00   7.562e-01   2.299e-16   9.730e-16
+                    r2_log_r   10   1.386e+00   7.262e-01   2.344e-16   3.354e-15
+                    r2_log_r   30   1.386e+00   7.045e-01   4.090e-16   2.040e-14
+                          r3    5   2.343e+00   9.661e-01   5.535e-16   2.570e-15
+                          r3   10   2.343e+00   9.006e-01   1.301e-15   3.377e-15
+                          r3   30   2.343e+00   8.533e-01   6.964e-16   1.467e-13
+                 gaussian_l1    5   7.476e-01   4.312e-01   1.558e-16   2.075e-16
+                 gaussian_l1   10   7.476e-01   4.162e-01   1.664e-16   2.258e-16
+                 gaussian_l1   30   7.476e-01   4.053e-01   3.366e-16   4.482e-16
+  gaussian_l20_near_singular    5   2.488e-05   7.929e-06   1.300e-11   9.539e-12
+  gaussian_l20_near_singular   10   2.488e-05   7.122e-06   7.369e-12   8.386e-12
+  gaussian_l20_near_singular   30   2.488e-05   6.540e-06   8.526e-11   1.471e-11
+                 matern32_l1    5   5.441e-01   3.505e-01   3.115e-16   2.935e-16
+                 matern32_l1   10   5.441e-01   3.412e-01   3.020e-16   2.690e-16
+                 matern32_l1   30   5.441e-01   3.346e-01   4.503e-16   5.105e-16
+        inverse_multiquadric    5   2.925e-01   1.749e-01   4.221e-16   3.644e-16
+        inverse_multiquadric   10   2.925e-01   1.693e-01   5.944e-16   6.031e-16
+        inverse_multiquadric   30   2.925e-01   1.653e-01   2.193e-15   1.077e-15
+constant-kernel singularity guard: {'constant_kernel_rejected': True, 'message': 'singular quotient modes: lambda_c=0.000e+00, lambda_r=0.000e+00'}
+
+[D5] sign/abs GN delta relative error: 0.0
+[D6] dtype buffer: {'torch_default_dtype_during_test': 'torch.float32', 'input_dtype': 'torch.float64', 'Preparation_direct_dtype': 'torch.float64', 'PreparationPars_buffer_dtype': 'torch.float32', 'downcast_observed': True, 'mixed_matmul': 'failed: RuntimeError: expected scalar type Float but found Double'}
+
+JSON written to results_final.json
